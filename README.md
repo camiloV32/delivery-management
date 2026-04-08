@@ -16,7 +16,12 @@ npm install
 
 ## Variables de entorno
 
-Este proyecto usa un archivo `.env`. Puedes tomar como base el archivo `.env.example`:
+Este proyecto usa dos archivos de entorno:
+
+- `.env`: variables de la API NestJS. Puedes tomar como base `.env.example`.
+- `.env.docker`: variables del contenedor de MySQL en Docker Compose. Puedes tomar como base `.env.docker.example`.
+
+Para crear `.env`:
 
 ```bash
 copy .env.example .env
@@ -26,6 +31,18 @@ En bash tambien puedes usar:
 
 ```bash
 cp .env.example .env
+```
+
+Para crear `.env.docker`:
+
+```bash
+copy .env.docker.example .env.docker
+```
+
+En bash tambien puedes usar:
+
+```bash
+cp .env.docker.example .env.docker
 ```
 
 Variables disponibles:
@@ -72,6 +89,11 @@ Si quieres ejecutarlo en segundo plano:
 ```bash
 docker compose up -d --build
 ```
+
+Antes de levantar Docker Compose, asegúrate de tener:
+
+- `.env` creado desde `.env.example` para la API.
+- `.env.docker` creado desde `.env.docker.example` para MySQL.
 
 Si aun no tienes los archivos de variables de entorno, puedes crearlos asi:
 
